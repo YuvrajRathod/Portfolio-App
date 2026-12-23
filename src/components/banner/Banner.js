@@ -3,7 +3,7 @@ import { useTypewriter, Cursor } from 'react-simple-typewriter';
 import { FaInstagram, FaLinkedin, FaGithub, FaJava, FaReact, FaPython } from 'react-icons/fa';
 import { SiOpenai, SiLeetcode, SiGeeksforgeeks, SiFastapi } from 'react-icons/si';
 import { FiDownload, FiArrowUpRight, FiLink } from 'react-icons/fi';
-import portrait from '../../assets/images/yuvraj-blazer.png';
+import portrait from '../../assets/images/yuvraj-blazer.webp';
 
 const roles = ['Programmer', 'Generative AI Engineer', 'Problem Solver', 'Agentic AI Developer'];
 const socials = [

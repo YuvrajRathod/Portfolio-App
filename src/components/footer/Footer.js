@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
 import { FiMail, FiMapPin, FiDownload, FiArrowUp } from 'react-icons/fi';
-import portrait from '../../assets/images/yuvraj-blazer.png';
+import portrait from '../../assets/images/yuvraj-blazer.webp';
 import { navLinksdata } from '../../constants';
 
 const profiles = [

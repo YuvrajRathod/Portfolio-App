@@ -27,3 +27,9 @@
 .chat-screen b { display:block; color:#0074c4; margin-top:5cqw; }
 .chat-screen img { width:25cqw; height:22cqw; object-fit:contain; }
 .chat-screen span { display:block; text-align:center; border:1px solid #d7dae0; border-radius:.6cqw; margin:2cqw auto 0; padding:.3cqw; width:20cqw; }
+
+#projects article { container-type: inline-size; }
+@container (max-width: 340px) {
+  .project-heading { flex-direction: column; align-items: flex-start; gap: 0; }
+  .project-heading a { padding-bottom: 0; }
+}

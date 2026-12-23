@@ -9,7 +9,6 @@ const entries = [
   {
     title: 'Microsoft Certified: Power Platform Developer Associate',
     issuer: 'Microsoft · PL-400',
-    date: 'Earned: October 2025',
     detail: 'I earned this certification for developing solutions on Microsoft Power Platform.',
     url: drive('1pWkTrKlEkTd1TaWIyVSbZa-f2lU0M2qZ'),
   },
@@ -47,20 +46,20 @@ const entries = [
 export default function Certifications() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-12 font-titleFont">
-      <h2 className="mb-10 text-3xl md:text-4xl font-bold">Certifications &amp; Internship</h2>
-      <div className="flex flex-col gap-8 border-l-[6px] border-black border-opacity-30">
+      <h2 className="mb-6 md:mb-10 text-2xl md:text-4xl font-bold">Certifications &amp; Internship</h2>
+      <div className="flex flex-col gap-5 md:gap-8 border-l-[6px] border-black border-opacity-30">
         {entries.map(({ title, issuer, date, detail, url, icon: Icon = FiAward }) => (
           <ResumeCard
             key={title}
-            title={<span className="flex items-start gap-3"><Icon aria-hidden="true" className="mt-1 shrink-0 text-designColor" />{title}</span>}
+            title={<span className="flex items-start gap-2 md:gap-3 text-lg md:text-2xl leading-snug"><Icon aria-hidden="true" className="mt-1 shrink-0 text-designColor" />{title}</span>}
             subTitle={issuer}
-            result={<span className="text-center">{date}</span>}
+            result={date && <span className="text-center">{date}</span>}
             des={<>
               {detail}
               <span className="block mt-5">
                 <a href={url} target="_blank" rel="noopener noreferrer"
                   aria-label={'View Certificate for ' + title + ' (opens in a new tab)'}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-current rounded-lg text-sm font-semibold text-designColor hover:underline">
+                  className="inline-flex items-center gap-2 px-2 sm:px-4 py-2.5 border border-current rounded-lg text-sm font-semibold text-designColor hover:underline">
                   View Certificate <FiExternalLink aria-hidden="true" />
                 </a>
               </span>

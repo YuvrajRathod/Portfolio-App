@@ -1,6 +1,6 @@
 import React from 'react';
 import { FiPhone, FiMail, FiMapPin } from 'react-icons/fi';
-import { contactImg } from '../../assets';
+import contactImg from '../../assets/images/contact/contactImg.png';
 
 export const email = 'yuvrajsanjayrathod@gmail.com';
 

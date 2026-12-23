@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FiMoon, FiSun, FiMenu, FiX } from 'react-icons/fi';
-import portrait from '../../assets/images/yuvraj-blazer.png';
+import portrait from '../../assets/images/yuvraj-blazer.webp';
 import { navLinksdata } from '../../constants';
 import './theme.css';
 

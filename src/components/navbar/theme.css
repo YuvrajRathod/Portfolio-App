@@ -16,12 +16,17 @@ body, #root > div {background:var(--page);color:var(--copy)}
 .portfolio-shell .text-designColor {color:var(--accent)}
 :root:not([data-theme=dark]) .portfolio-shell :is(.text-white,.text-gray-300,.text-gray-200,.group:hover .group-hover\:text-white,.hover\:text-white:hover) {color:var(--ink)}
 :root:not([data-theme=dark]) .portfolio-shell :is(.text-lightText,.text-gray-400,.group:hover .group-hover\:text-gray-300) {color:var(--copy)}
-:root:not([data-theme=dark]) .portfolio-shell :is(.shadow-shadowOne,.resumeLi,.bannerIcon,.contactInput,.contactTextArea,.bg-black,#contact button) {
+:root:not([data-theme=dark]) .portfolio-shell :is(.shadow-shadowOne,.resumeLi,.contactInput,.contactTextArea,.bg-black,#contact button) {
   background:var(--panel);box-shadow:var(--lift)
 }
 :root:not([data-theme=dark]) .portfolio-shell :is(.bgOpacity,.bg-bodyColor) {background:#d6dfea}
+.portfolio-shell .resumeLi[aria-selected=false] {color:var(--copy)}
 .portfolio-shell .resumeLi[aria-selected=true] {color:var(--accent)!important;border-color:var(--accent)}
 .portfolio-shell #contact {overflow-wrap:anywhere}
+:root:not([data-theme=dark]) #contact :is(.contactInput,.contactTextArea) {
+  color:#000;
+  -webkit-text-fill-color:#000;
+}
 #contact .flex.items-center.gap-2 {flex-wrap:wrap}
 #resume .h-\[1000px\] {height:auto}
 #resume .h-1\/3 {height:auto}

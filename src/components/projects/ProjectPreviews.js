@@ -1,8 +1,8 @@
 import React from 'react';
-import dashboard from './marketmind.png';
-import campus from './campus.jpg';
+import dashboard from './marketmind.webp';
+import campus from './campus.webp';
 import mark from './mark.svg';
-import chatLogo from './mychat.png';
+import chatLogo from './mychat.webp';
 import './previews.css';
 
 export function MarketMind() {
