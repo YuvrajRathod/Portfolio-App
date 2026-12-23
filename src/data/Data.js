@@ -1,38 +1,40 @@
-import { AiFillAppstore } from "react-icons/ai";
-import { FaGlobe} from "react-icons/fa";
-import { SiProgress, SiAntdesign } from "react-icons/si";
+import { FiMessageSquare, FiGitBranch, FiVideo, FiServer, FiCode, FiLayout } from 'react-icons/fi';
 
-// Features Data
- export const featuresData = [
- 
+export const featuresData = [
   {
-    id: 1,
-    icon: <AiFillAppstore />,
-    title: "Problem Solving",
-    des: " I am a proactive and analytical problem solver with the ability to identify challenges, evaluate solutions, and implement effective strategies to achieve results. I approach problems logically, break down complex issues, and apply innovative thinking to deliver practical, data-driven outcomes while performing efficiently under pressure.",
+    id: 'rag',
+    icon: FiMessageSquare,
+    title: 'Generative AI & RAG',
+    des: 'I build chatbots that answer questions from policy documents. I combine keyword search with embeddings to find relevant clauses even when users phrase things differently.',
   },
   {
-    id: 2,
-    icon: <SiProgress />,
-    title: "WebApp Development",
-    des: "I have experience in web application development, building responsive and user-friendly applications using modern technologies. I focus on clean design, efficient functionality, and seamless user experience while ensuring scalability and performance across platforms.",
+    id: 'agents',
+    icon: FiGitBranch,
+    title: 'Agentic AI',
+    des: 'In MarketMind AI, I coordinate agents that research stocks, IPOs and news. I also build MCP tools that let assistants check leave balances and submit requests.',
   },
   {
-    id: 3,
-    icon: <SiAntdesign />,
-    title: "Core Subjects",
-    des: "My core subjects include Data Structures and Algorithms, Database Management Systems, Operating Systems, Computer Networks, Object-Oriented Programming, Software Engineering, Web Technologies. These subjects have provided me with a strong foundation in both theoretical concepts and practical applications, enabling me to analyze problems effectively, design efficient solutions, and develop scalable software systems.",
+    id: 'multimodal',
+    icon: FiVideo,
+    title: 'Multimodal AI',
+    des: 'I use Whisper and vision models to analyse recorded workflows. I compare the steps in each video with process maps in PDFs to spot bottlenecks.',
   },
   {
-    id: 4,
-    title: "Content Writer",
-    des: "I am a passionate and detail-oriented content writer with the ability to create clear, engaging, and well-structured content tailored to the target audience. I specialize in writing blogs, articles, and web content that are both informative and optimized for readability and SEO. My strong research skills, creativity, and command of language help me deliver content that communicates ideas effectively and supports brand goals.",
+    id: 'backend',
+    icon: FiServer,
+    title: 'Backend Development',
+    des: 'I build REST APIs with Python and FastAPI or Java and Spring Boot. I validate requests, connect services to databases and handle errors from downstream systems.',
   },
   {
-    id: 5,
-    icon: <FaGlobe />,
-    title: "Hosting Websites",
-    des: "I have hands-on experience in hosting websites on various platforms, ensuring smooth deployment, configuration, and maintenance. I am familiar with setting up domains, managing DNS records, and deploying web applications using hosting services like AWS, GitHub Pages, and Netlify. I focus on optimizing website performance, security, and uptime to ensure a seamless user experience.",
+    id: 'problem-solving',
+    icon: FiCode,
+    title: 'Problem Solving',
+    des: 'I’ve solved 1,000 coding problems across five platforms. I compare algorithms, test edge cases and choose data structures based on time and memory requirements.',
+  },
+  {
+    id: 'full-stack',
+    icon: FiLayout,
+    title: 'Full Stack Development',
+    des: 'I build web apps with React, Node.js, Express and MongoDB. In MyChat, I use Socket.IO to deliver messages and update online status in real time.',
   },
 ];
-

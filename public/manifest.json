@@ -1,6 +1,6 @@
 {
-  "short_name": "YUVRAJ's Portfolio",
-  "name": "Create With ❤️ By Yuvraj Rathod",
+  "short_name": "Yuvraj Rathod",
+  "name": "Yuvraj Rathod | Generative AI Engineer",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#0d192c",
   "background_color": "#ffffff"
 }

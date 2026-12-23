@@ -2,41 +2,34 @@ import React from "react";
 import { motion } from "framer-motion";
 import ResumeCard from "./ResumeCard";
 
-const Achievement = () => {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { duration: 0.5 } }}
-      className="py-12 font-titleFont flex-col gap-20"
-    >
-      <div>
-        <div className="py-12 font-titleFont flex flex-col gap-4">
-          <p className="text-sm text-designColor tracking-[4px]">2024 - Present</p>
-          <h2 className="text-4xl font-bold">Company Experience</h2>
-        </div>
-        <div className="mt-6 w-full h-[1000px] border-l-[6px] border-l-black border-opacity-30 flex flex-col gap-10">
-          <ResumeCard
-            title="TATA Consultancy Services"
-            subTitle="System Engineer"
-            result="1.5 years"
-            des="Working at Tata Consultancy Services (TCS) as a System Engineer for the past 1.5 years, where I am currently involved in an Agile-based project."
-          />
-          <ResumeCard
-            title="Lorem ipsum dolor sit amet."
-            subTitle="Lorem ipsum dolor sit amet alternative."
-            result="Success"
-            des="Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora itaque accusamus corporis dolor debitis natus sapiente, voluptates possimus minima totam!"
-          />
-          <ResumeCard
-            title="Lorem ipsum dolor sit amet."
-            subTitle="Lorem ipsum dolor sit amet alternative."
-            result="Success"
-            des="Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora itaque accusamus corporis dolor debitis natus sapiente, voluptates possimus minima totam!"
-          />
-        </div>
-      </div>      
-    </motion.div>
-  );
-};
+const Achievements = () => (
+  <motion.div
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1, transition: { duration: 0.5 } }}
+    className="py-12 font-titleFont"
+  >
+    <h2 className="mb-10 text-3xl md:text-4xl font-bold">Achievements</h2>
+    <div className="flex flex-col gap-8 border-l-[6px] border-black border-opacity-30">
+      <ResumeCard
+        title="Star of the Month"
+        subTitle="Tata Consultancy Services"
+        result="4 awards"
+        des="I received the Star of the Month award in December 2024, July 2025, November 2025 and April 2026."
+      />
+      <ResumeCard
+        title="1,000 Coding Problems Solved"
+        subTitle="Data Structures and Algorithms"
+        result="5 platforms"
+        des="I solved coding problems across LeetCode, GeeksforGeeks, HackerRank, CodeChef and Coding Ninjas."
+      />
+      <ResumeCard
+        title="NIMCET 2021"
+        subTitle="NIT MCA Common Entrance Test"
+        result={<strong>AIR 144 | Category Rank 44</strong>}
+        des="I secured admission to the MCA programme at NIT Tiruchirappalli through NIMCET."
+      />
+    </div>
+  </motion.div>
+);
 
-export default Achievement;
+export default Achievements;

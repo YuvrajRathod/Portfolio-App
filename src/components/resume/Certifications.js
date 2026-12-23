@@ -1,47 +1,73 @@
-import React from "react";
-import {motion} from "framer-motion"
-import ResumeCard from "./ResumeCard";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { FiAward, FiBriefcase, FiExternalLink } from 'react-icons/fi';
+import ResumeCard from './ResumeCard';
 
-const Experience = () => {
+const drive = id => 'https://drive.google.com/file/d/' + id + '/view?usp=drive_link';
+
+const entries = [
+  {
+    title: 'Microsoft Certified: Power Platform Developer Associate',
+    issuer: 'Microsoft · PL-400',
+    date: 'Earned: October 2025',
+    detail: 'I earned this certification for developing solutions on Microsoft Power Platform.',
+    url: drive('1pWkTrKlEkTd1TaWIyVSbZa-f2lU0M2qZ'),
+  },
+  {
+    title: 'Basics of Python',
+    issuer: 'Coding Ninjas Studio',
+    date: '9 Sep 2023',
+    detail: 'I completed a guided learning path covering Python variables, data types and basic input and output.',
+    url: drive('1SfWVbNEiiMG5X0zf-gj7gcwn48AnkteO'),
+  },
+  {
+    title: 'Data Structures & Algorithms Master Course',
+    issuer: 'CodeHelp · Supreme Batch',
+    date: '24 Jul 2023',
+    detail: 'I completed a five-month course on data structures and algorithms with Love Babbar.',
+    url: drive('1kaJGDTC2zTvMd6uzIiSAAOWN2M74vKge'),
+  },
+  {
+    title: 'C++ for Problem Solving – 2',
+    issuer: 'CodeChef',
+    date: '18 Jul 2023',
+    detail: 'I completed all lessons in the second part of CodeChef’s C++ problem-solving course.',
+    url: drive('1PDa88w0qGVlSnktLYSKm4yTFftHz2CB-'),
+  },
+  {
+    title: 'Full Stack Development Internship',
+    issuer: 'SONNENTECHS · Indore',
+    date: '23 Apr – 23 Jun 2023',
+    detail: 'I worked on web applications using HTML, CSS, Bootstrap, JavaScript, React, Node.js and MongoDB.',
+    icon: FiBriefcase,
+    url: process.env.PUBLIC_URL + '/Internship-Certificate.pdf',
+  },
+];
+
+export default function Certifications() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { duration: 0.5 } }}
-      className="py-12 font-titleFont flex gap-20"
-    >
-      
-      <div>
-        <div className="flex flex-col gap-4">
-          <p className="text-sm text-designColor tracking-[4px]">2021 - 2023</p>
-          <h2 className="text-4xl font-bold">Certifications</h2>
-        </div>
-        <div className="mt-14 w-[85vw] h-[1000px] border-l-[6px] border-l-black border-opacity-30 flex flex-col gap-10">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-12 font-titleFont">
+      <h2 className="mb-10 text-3xl md:text-4xl font-bold">Certifications &amp; Internship</h2>
+      <div className="flex flex-col gap-8 border-l-[6px] border-black border-opacity-30">
+        {entries.map(({ title, issuer, date, detail, url, icon: Icon = FiAward }) => (
           <ResumeCard
-            title="Microsoft Certified: Power Plateform Developer Associate"
-            subTitle="Programmer (Oct 2025 - Oct 2026)"
-            result="86.10%"
-            des=" This is to certify that YUVRAJ RATHOD has successfully passed all requirement for Microsoft Certified: Power Plateform Developer Associate (PL-400). "
+            key={title}
+            title={<span className="flex items-start gap-3"><Icon aria-hidden="true" className="mt-1 shrink-0 text-designColor" />{title}</span>}
+            subTitle={issuer}
+            result={<span className="text-center">{date}</span>}
+            des={<>
+              {detail}
+              <span className="block mt-5">
+                <a href={url} target="_blank" rel="noopener noreferrer"
+                  aria-label={'View Certificate for ' + title + ' (opens in a new tab)'}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-current rounded-lg text-sm font-semibold text-designColor hover:underline">
+                  View Certificate <FiExternalLink aria-hidden="true" />
+                </a>
+              </span>
+            </>}
           />
-          <ResumeCard
-            title="Data Structure and Algorithm"
-            subTitle="CodeHelp (2022 - 2023)"
-            result="INDIA"
-            des="CERTIFICATE OF COMPLETION is awarded to Yuvraj Rathod Having completed the 5-month long 
-            comprehensive course of Data Structures & Algorithms Master Course [Supreme Batch]in 2023"
-          />
-          <ResumeCard
-            title="Full Stack Developer Intern"
-            subTitle="SONNENTECHS Intern - (2022 - 2023)"
-            result="INDIA"
-            des="Completed a Full Stack Development internship at SONNENTECHS from April to June 2023. 
-            Led successful projects using HTML, CSS, JavaScript, NodeJS, and MongoDB and making the user 
-            experience better by connecting the front -end and back-end."
-          />
-        </div>
+        ))}
       </div>
-    
     </motion.div>
   );
-};
-
-export default Experience;
+}

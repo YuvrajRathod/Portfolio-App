@@ -1,0 +1,29 @@
+.project-preview { container-type:inline-size; aspect-ratio: 7/4; overflow:hidden; border-radius:10px; font-family:Arial,sans-serif; background:#10141c; box-shadow:0 0 0 1px #ffffff12; }
+.tele-screen,.student-screen,.chat-screen { height:100%; position:relative; line-height:1.45; }
+.tele-screen { display:flex; background:#0e1117; color:#b7bbca; font-size:1.45cqw; }
+.tele-screen strong { display:block; color:white; font-size:2.45cqw; margin-bottom:1cqw; }
+.tele-side { width:27%; padding:4cqw 1.6cqw; background:#262730; font-size:1.23cqw; }
+.tele-side hr { margin:2.5cqw 0; border-color:#ffffff30; }
+.tele-side b { color:white; font-size:1.5cqw; }
+.tele-question { padding:1cqw; border:1px solid #ffffff38; border-radius:.75cqw; color:white; text-align:center; margin-top:1cqw; }
+.tele-main { flex:1; padding:7cqw 6cqw 3cqw; display:flex; flex-direction:column; }
+.tele-main strong { font-size:3.65cqw; }
+.tele-main div { margin-top:auto; background:#262730; border-radius:1cqw; padding:1.2cqw; }
+.student-screen { background:#fcf7ee; color:#103c30; }
+.student-nav { height:7cqw; padding:0 5cqw; display:flex; align-items:center; gap:1cqw; background:white; font-size:1.3cqw; }
+.student-nav img { width:3cqw; }
+.student-nav b:first-of-type { font: bold 2cqw Georgia,serif; }
+.student-nav span { margin:auto; }
+.student-cta { background:#126447; color:white; padding:.9cqw 1.6cqw; border-radius:.8cqw; }
+.student-art { position:absolute; right:0; bottom:0; width:64%; height:calc(100% - 7cqw); object-fit:cover; object-position:right 46%; mask-image:linear-gradient(to right,transparent,black 25%); }
+.student-intro { position:relative; padding:6cqw 0 0 6cqw; width:43%; font-size:1.55cqw; }
+.student-intro b { font-size:1.15cqw; letter-spacing:.14em; }
+.student-intro div { margin:2cqw 0; font:7cqw/1.02 Georgia,serif; letter-spacing:-.055em; }
+.student-intro em { color:#126447; }
+.student-intro footer { margin-top:3.3cqw; font-size:1.35cqw; }
+.chat-screen { background:#137dc5; padding:7cqw; }
+.chat-screen>div { height:100%; background:white; border-radius:1.6cqw; display:flex; align-items:center; justify-content:space-between; padding:4cqw; color:#41525d; font-size:1.55cqw; line-height:2; }
+.chat-screen strong { display:block; font-size:2.2cqw; margin-bottom:1.6cqw; }
+.chat-screen b { display:block; color:#0074c4; margin-top:5cqw; }
+.chat-screen img { width:25cqw; height:22cqw; object-fit:contain; }
+.chat-screen span { display:block; text-align:center; border:1px solid #d7dae0; border-radius:.6cqw; margin:2cqw auto 0; padding:.3cqw; width:20cqw; }

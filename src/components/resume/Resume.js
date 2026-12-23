@@ -1,96 +1,62 @@
-import React, {  useState } from 'react'
+import React, { useState } from 'react';
 import Title from '../layouts/Title';
-import Education from './Education';
+import ProfessionalExperience from './ProfessionalExperience';
 import Skills from './Skills';
+import Education from './Education';
+import Certifications from './Certifications';
 import Achievements from './Achievements';
-import Experience from "./Certifications"
 
-const Resume = () => {
-   const [educationData, setEducationData] = useState(true);
-   const [skillData, setSkillData] = useState(false);
-   const [experienceData, setExperienceData] = useState(false);
-   const [achievementData, setAchievementData] = useState(false);
+const tabs = [
+  ['Professional Experience', ProfessionalExperience],
+  ['Professional Skills', Skills],
+  ['Education', Education],
+  ['Certifications', Certifications],
+  ['Achievements', Achievements],
+];
+
+export default function Resume() {
+  const [active, setActive] = useState(0);
+  const Panel = tabs[active][1];
+
+  function navigate(event, index) {
+    const next = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setActive(next);
+    event.currentTarget.parentElement.children[next].focus();
+  }
+
   return (
-    <section
-      id="resume"
-      className="w-full py-20 border-b-[1px] border-b-gray-600"
-    >
-      <div className="flex justify-center items-center text-center">
-        <Title
-          title="Have A Look It Took Just 10 Sec"
-          des="My Resume"
-        />
+    <section id="resume" className="w-full py-20 border-b border-gray-600">
+      <div className="flex justify-center text-center">
+        <Title title="Experience, skills and education" des="My Resume" />
       </div>
-
-      <div>
-        <ul className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
-          <li
-            onClick={() =>
-              setEducationData(true) &
-              setSkillData(false) &
-              setExperienceData(false) &
-              setAchievementData(false)
-            }
-            className={`${
-              educationData
-                ? "border-designColor rounded-lg"
-                : "border-transparent"
-            } resumeLi`}
+      <div role="tablist" aria-label="Resume sections" className="grid grid-cols-2 lg:grid-cols-5">
+        {tabs.map(([label], index) => (
+          <button
+            type="button"
+            key={label}
+            id={`resume-tab-${index}`}
+            role="tab"
+            aria-controls="resume-panel"
+            aria-selected={active === index}
+            tabIndex={active === index ? 0 : -1}
+            onClick={() => setActive(index)}
+            onKeyDown={event => navigate(event, index)}
+            className={`resumeLi px-2 !text-base xl:!text-lg focus-visible:outline focus-visible:outline-designColor ${index === 0 ? 'col-span-2 lg:col-span-1' : ''} ${active === index ? 'border-designColor !rounded-lg !text-white' : 'border-transparent'}`}
           >
-            Education
-          </li>
-          <li
-            onClick={() =>
-              setEducationData(false) &
-              setSkillData(true) &
-              setExperienceData(false) &
-              setAchievementData(false)
-            }
-            className={`${
-              skillData ? "border-designColor rounded-lg" : "border-transparent"
-            } resumeLi`}
-          >
-            Professional Skills
-          </li>
-          <li
-            onClick={() =>
-              setEducationData(false) &
-              setSkillData(false) &
-              setExperienceData(true) &
-              setAchievementData(false)
-            }
-            className={`${
-              experienceData
-                ? "border-designColor rounded-lg"
-                : "border-transparent"
-            } resumeLi`}
-          >
-            Certifications
-          </li>
-          <li
-            onClick={() =>
-              setEducationData(false) &
-              setSkillData(false) &
-              setExperienceData(false) &
-              setAchievementData(true)
-            }
-            className={`${
-              achievementData
-                ? "border-designColor rounded-lg"
-                : "border-transparent"
-            } resumeLi`}
-          >
-            Achievements
-          </li>
-        </ul>
+            {label}
+          </button>
+        ))}
       </div>
-      {educationData && <Education />}
-      {skillData && <Skills />}
-      {achievementData && <Achievements />}
-      {experienceData && <Experience />}
- 
-      </section>
-  )
+      <div id="resume-panel" role="tabpanel" aria-labelledby={`resume-tab-${active}`} tabIndex={0}>
+        <Panel />
+      </div>
+    </section>
+  );
 }
-
-export default Resume

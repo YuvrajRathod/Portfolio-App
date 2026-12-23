@@ -1,145 +1,59 @@
-import React from 'react'
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import {logo} from "../../assets/index"
-import FooterBottom from './FooterBottom';
+import React from 'react';
+import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
+import { FiMail, FiMapPin, FiDownload, FiArrowUp } from 'react-icons/fi';
+import portrait from '../../assets/images/yuvraj-blazer.png';
+import { navLinksdata } from '../../constants';
 
-const Footer = () => {
+const profiles = [
+  ['LinkedIn', FaLinkedin, 'https://www.linkedin.com/in/yuvraj-rathod-380798183/', '#0a66c2'],
+  ['GitHub', FaGithub, 'https://github.com/YuvrajRathod', '#10192b'],
+  ['Instagram', FaInstagram, 'https://www.instagram.com/yuvraj_rathod26/', '#c13584'],
+];
+const email = 'yuvrajsanjayrathod@gmail.com';
+
+export default function Footer() {
   return (
-    <div className="w-full py-20 h-auto border-b-[1px] border-b-black grid grid-cols-1 md:grid-cols-2 lgl:grid-cols-4 gap-8">
-      <div className="w-full h-full flex flex-col gap-8 items-center">
-        <img className="w-42 border-white rounded-[50%] border-2" src={logo} alt="logo" />
-        <div className="flex gap-4">
-          <a href="https://www.facebook.com/Yuvraj2603" target="_blank" rel="noopener noreferrer" class="facebookIcon">
-            <span className="bannerIcon">
-              <FaFacebookF />
-            </span>
-          </a>
-          <a href="https://www.instagram.com/yuvraj_rathod26/" target="_blank" rel="noopener noreferrer" class="instagramIcon">
-            <span className="bannerIcon">
-              <FaInstagram />
-            </span>
-          </a>
-          <a href="https://www.linkedin.com/in/yuvraj-rathod-380798183/" target="_blank" rel="noopener noreferrer" class="linkedinIcon">
-            <span className="bannerIcon">
-              <FaLinkedinIn />
-            </span>
-          </a>          
+    <footer className="site-footer">
+      <div className="grid gap-10 py-12 mdl:grid-cols-2 lgl:grid-cols-[1.2fr_0.7fr_1.1fr]">
+        <div className="mdl:col-span-2 lgl:col-span-1">
+          <div className="flex gap-4 items-center">
+            <span className="profile-crop w-16 md:w-20"><img src={portrait} alt="" /></span>
+            <div>
+              <h2 className="text-xl xl:text-2xl font-bold">Yuvraj Rathod</h2>
+              <p className="text-sm xl:text-base mt-1">Generative AI Engineer</p>
+            </div>
+          </div>
+          <div className="flex gap-4 mt-6">
+            {profiles.map(([label, Icon, url, color]) => (
+              <a key={label} aria-label={label} href={url} target="_blank" rel="noopener noreferrer"
+                className="grid place-items-center bg-white rounded-lg w-12 h-12 shadow-md text-2xl motion-safe:hover:-translate-y-1 transition-transform">
+                <Icon color={color} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
-        <FooterBottom/>
+        <nav aria-label="Quick links">
+          <h3 className="font-bold uppercase tracking-wide mb-4">Quick Links</h3>
+          <ul className="space-y-2">
+            {navLinksdata.map(({title, link}) => <li key={link}><a href={'#'+link}>{title}</a></li>)}
+          </ul>
+        </nav>
+        <div className="min-w-0">
+          <h3 className="font-bold uppercase tracking-wide mb-4">Get in Touch</h3>
+          <a className="flex items-center gap-3 text-sm xl:text-base" href={'mailto:'+email}>
+            <FiMail className="shrink-0" aria-hidden="true" />{email}
+          </a>
+          <p className="flex items-center gap-3 mt-3"><FiMapPin aria-hidden="true" />Indore, India</p>
+          <a className="footer-download inline-flex items-center gap-2 mt-6 border border-current font-semibold rounded-lg px-4 py-3"
+            href={process.env.PUBLIC_URL + '/Yuvraj_Rathod_Resume.pdf'} download="Yuvraj_Rathod_Resume.pdf">
+            <FiDownload aria-hidden="true" />Download Resume
+          </a>
+        </div>
       </div>
-      <div className="w-full h-full">
-        <h3 className="text-xl uppercase text-designColor tracking-wider">
-          Quick Link
-        </h3>
-        <ul className="flex flex-col gap-4 font-titleFont font-medium py-6 overflow-hidden">
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              About
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Portfolio
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Services
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Blog
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Contact
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-        </ul>
+      <div className="footer-bottom flex flex-wrap justify-between gap-4 border-t py-6 text-sm font-semibold">
+        <p>© {new Date().getFullYear()} Yuvraj Rathod</p>
+        <a href="#top" className="inline-flex items-center gap-2">Back to top <FiArrowUp className="text-designColor" aria-hidden="true" /></a>
       </div>
-      <div className="w-full h-full">
-        <h3 className="text-xl uppercase text-designColor tracking-wider">
-          RESOURCES
-        </h3>
-        <ul className="flex flex-col gap-4 font-titleFont font-medium py-6 overflow-hidden">
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Authentication
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              System Status
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Terms of Service
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Pricing
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Over Right
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-        </ul>
-      </div>
-      <div className="w-full h-full">
-        <h3 className="text-xl uppercase text-designColor tracking-wider">
-          DEVELOPERS
-        </h3>
-        <ul className="flex flex-col gap-4 font-titleFont font-medium overflow-hidden py-6">
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Documentation
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Authentication
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              API Reference
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Support
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Open Source
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-        </ul>
-      </div>
-    </div>
+    </footer>
   );
 }
-
-export default Footer

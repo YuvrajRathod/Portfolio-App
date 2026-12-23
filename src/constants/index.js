@@ -6,7 +6,7 @@ export const navLinksdata = [
     },
     {
       _id: 1002,
-      title: "Features",
+      title: "What I Do",
       link: "features",
     },
     {
